@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eneros - AI-Optimized Industrial Energy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#007AFF', // Bright iOS-like blue
+                            dark: '#111111',
+                            gray: '#F6F6F8', // Light background gray
+                            orange: '#F97316',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -10px rgba(0, 0, 0, 0.05)',
+                        'glow': '0 0 20px rgba(0, 122, 255, 0.15)',
+                        'float': '0 30px 60px -12px rgba(50, 50, 93, 0.15), 0 18px 36px -18px rgba(0, 0, 0, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Typography Utilities */
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
+        
+        /* Animation Keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+                filter: blur(4px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Animation Classes */
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .animate-scale-in {
+            opacity: 0;
+            animation: scaleIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-float-delayed {
+            animation: float 7s ease-in-out infinite 1s;
+        }
+
+        /* Delays */
+        .delay-0 { animation-delay: 0ms; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-600 { animation-delay: 600ms; }
+        .delay-700 { animation-delay: 700ms; }
+        .delay-800 { animation-delay: 800ms; }
+
+        /* Custom Scrollbar hide */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-brand-gray text-gray-900 font-sans antialiased overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <div class="fixed top-6 left-0 right-0 z-50 flex justify-center animate-fade-in-up delay-0">
+        <nav class="bg-white/90 backdrop-blur-md border border-white/50 shadow-sm rounded-full px-2 py-2 pl-4 flex items-center gap-1 sm:gap-6">
+            <!-- Logo Area -->
+            <a href="#" class="flex items-center gap-2 mr-2">
+                <div class="w-6 h-6 bg-brand-blue rounded flex items-center justify-center text-white">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 transform -rotate-45">
+                        <path d="M3.478 2.405a.75.75 0 00-.926.94l2.432 7.905H13.5a.75.75 0 010 1.5H4.984l-2.432 7.905a.75.75 0 00.926.94 60.519 60.519 0 0018.445-8.986.75.75 0 000-1.218A60.517 60.517 0 003.478 2.405z" />
+                    </svg>
+                </div>
+                <span class="font-bold text-gray-900 text-sm tracking-tight">Eneros</span>
+            </a>
+
+            <!-- Links (Hidden on mobile) -->
+            <div class="hidden sm:flex items-center gap-6 text-sm font-medium text-[#475569]">
+                <a href="#" class="hover:text-gray-900 transition-colors">Solutions</a>
+                <a href="#" class="hover:text-gray-900 transition-colors">ROI Simulation</a>
+            </div>
+
+            <!-- CTA -->
+            <a href="#" class="bg-brand-blue hover:bg-[#0ea5e9] text-white text-sm font-medium px-4 py-2 rounded-full transition-all flex items-center gap-1 shadow-glow">
+                Get Free Report
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3 h-3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Hero Section -->
+    <main class="flex-grow flex flex-col items-center justify-start pt-32 sm:pt-40 px-4 relative max-w-[1400px] mx-auto w-full">
+        
+        <!-- Floating Left Element (Image) -->
+        <div class="hidden lg:block absolute left-10 top-1/2 -translate-y-2/3 w-48 animate-scale-in delay-500 animate-float">
+            <div class="relative group">
+                <img src="https://imolwncbqxugevwmleed.supabase.co/storage/v1/object/public/public-assets/hero-images/001908bb-aea0-46b1-90e5-1895562870eb/hero-2-img-0-1771226947287.png" alt="Abstract Art" class="rounded-xl shadow-float transform transition-transform duration-500 group-hover:scale-105 w-full h-auto object-cover aspect-[4/3]">
+                <!-- Badge -->
+                <div class="absolute -bottom-3 -right-3 bg-brand-orange text-white text-xs font-medium px-3 py-1.5 rounded-full shadow-lg z-10">
+                    Energy Manager
+                </div>
+                <!-- Play icon overlay simulation -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border border-white/40">
+                        <svg class="w-4 h-4 text-white fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Right Element (File Icon) -->
+        <div class="hidden lg:block absolute right-10 top-1/2 -translate-y-2/3 w-40 animate-scale-in delay-600 animate-float-delayed">
+            <div class="relative group">
+                <!-- File Shape -->
+                <div class="bg-white rounded-xl shadow-float p-4 w-full aspect-[3/4] flex flex-col items-center justify-center relative overflow-hidden transition-transform duration-500 group-hover:scale-105">
+                    <!-- Folded Corner Effect (CSS) -->
+                    <div class="absolute top-0 right-0 w-8 h-8 bg-gray-100 rounded-bl-xl shadow-sm"></div>
+                    
+                    <!-- Icon Content -->
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gray-800 to-black flex items-center justify-center shadow-lg mb-2 relative overflow-hidden">
+                        <!-- Using an image for the icon content as requested -->
+                        <img src="https://imolwncbqxugevwmleed.supabase.co/storage/v1/object/public/public-assets/hero-images/001908bb-aea0-46b1-90e5-1895562870eb/hero-2-img-1-1771226948149.png" class="w-full h-full object-cover opacity-80" alt="File Icon">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-8 h-8 bg-brand-blue rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+                                <svg class="w-3 h-3 text-white fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="text-gray-400 text-sm font-medium mt-2">Storage</span>
+                </div>
+                
+                <!-- Badge -->
+                <div class="absolute bottom-8 -right-4 bg-brand-orange text-white text-xs font-medium px-3 py-1.5 rounded-full shadow-lg z-10">
+                    Simulation
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="text-center max-w-3xl mx-auto z-10 mb-16">
+            <h1 class="text-5xl sm:text-6xl md:text-7xl font-semibold text-gray-900 tracking-tight leading-[1.1] mb-6 text-balance animate-fade-in-up delay-100">
+                Stabilize your<br class="hidden sm:block" />
+                industrial energy costs
+            </h1>
+            
+            <p class="text-lg sm:text-xl text-gray-500 leading-relaxed mb-10 text-pretty max-w-xl mx-auto animate-fade-in-up delay-200">
+                Eneros uses AI-optimized battery systems to exploit price volatility.<br class="hidden sm:block" />
+                Built for German manufacturers to secure long-term margins.
+            </p>
+
+            <div class="flex flex-col items-center gap-3 animate-fade-in-up delay-300">
+                <button class="bg-brand-blue hover:bg-blue-600 text-white text-base font-medium px-8 py-3.5 rounded-full shadow-lg shadow-blue-500/30 transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                    Request Simulation
+                </button>
+                <span class="text-xs text-gray-400 font-medium">Free ROI Analysis</span>
+            </div>
+        </div>
+
+        <!-- Dashboard UI Preview (Bottom Section) -->
+        <div class="w-full max-w-6xl mx-auto animate-fade-in-up delay-400 perspective-1000">
+            <div class="bg-white rounded-t-[2rem] shadow-2xl border border-gray-100 min-h-[400px] p-4 sm:p-6 relative overflow-hidden">
+                
+                <!-- Toolbar -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+                    <!-- Left Tools -->
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <!-- Dropdown 1 -->
+                        <button class="flex items-center gap-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-full px-1.5 py-1.5 pr-3 transition-colors">
+                            <div class="w-7 h-7 bg-black rounded-full flex items-center justify-center text-white text-xs font-bold">P</div>
+                            <span class="text-sm font-medium text-gray-700">Palet</span>
+                            <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        
+                        <!-- Dropdown 2 -->
+                        <button class="flex items-center gap-2 bg-white hover:bg-gray-50 border border-gray-200 rounded-full px-3 py-1.5 transition-colors">
+                            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                            <span class="text-sm font-medium text-gray-700">Energy Profile</span>
+                            <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- Right Actions -->
+                    <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+                        <button class="flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            Analyze
+                        </button>
+                        <button class="flex items-center gap-2 px-4 py-2 rounded-full bg-brand-blue text-white text-sm font-medium hover:bg-blue-600 transition-colors shadow-md shadow-blue-500/20">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                            Optimize
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty State / Content Area -->
+                <div class="flex flex-col items-center justify-center h-64 sm:h-80 border-2 border-dashed border-gray-200 rounded-2xl bg-gray-50/50 relative overflow-hidden">
+                    <!-- Decorative Dotted Box in Center Bottom -->
+                    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-40 border-2 border-dashed border-gray-300 rounded-t-xl bg-white flex flex-col items-center justify-center pt-8">
+                        <div class="flex gap-6 mb-4 opacity-40">
+                            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                            <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <!-- Cutoff effect at bottom -->
+                        <div class="w-full h-12 bg-gradient-to-t from-white to-transparent absolute bottom-0"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>
